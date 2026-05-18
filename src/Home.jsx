@@ -3,25 +3,24 @@ import { motion,useScroll,useTransform } from 'framer-motion'
 
 const Home = () => {
 
-    const container = useRef(null);// What is the difference with const{container} = useRef();
+    const container = useRef(null);
     const {scrollYProgress} = useScroll({
         target:container,
         offset:["start end","end start"] 
     });
 
-    const y = useTransform(scrollYProgress,[0,1],["-10vh","10vh"]); //Explain what the 10vh value represent;
+    const y = useTransform(scrollYProgress,[0,1],["-20%","20%"]); 
 
   return (
-    <div className="relative h-screen "  ref={container}>
-      <div className="flex items-center justify-center flex-col h-full w-full">
-        <h1 className="text-blue-500 text-3xl">Introduction</h1>
-        <p className="text-base line-clamp-2">This is a simple React application that demonstrates how to create a basic structure for a web page. It includes a the content of the page.</p>
+    <div className="relative h-screen flex items-center justify-center overflow-hidden"  ref={container}>
+      <div className="relative flex items-center justify-between flex-col h-full w-full z-10 p-20 mix-blend-difference">
+        <h1 className=" text-[5vw] mix-blend-difference uppercase text-white/70">Introduction</h1>
+        <p className="text-[3vw] text-center line-clamp-2 mix-blend-difference text-white/50">This is a simple React application that demonstrates how to create a background parallax effect with lenis scroll</p>
       </div>
 
-      <div className="absolute top-[-10vh] h-screen -z-10 w-screen left-0 overflow-hidden">
-        <motion.div className="relative w-full h-full" style={{y}}>
-          <img src="/thumb.jpg" alt="" className="object-cover h-full"/>
-          <div className="absolute inset-0 bg-black/50 -z-10"></div>
+      <div className="absolute top-[-10vh] h-[120vh] -z-20 w-full left-0">
+        <motion.div className="relative h-full w-full" style={{y}}>
+          <img src="/pexel.jpg" alt="" fill className="object-cover w-full h-full"/>
         </motion.div>
       </div>
     </div>
